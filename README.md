@@ -1,109 +1,136 @@
-<div align="center">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Data Analyst Portfolio</title>
 
-  <img src="images/profile-photo.jpg" alt="[Your Name] profile photo" width="140" />
+  <!-- Clean geometric font with safe system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
 
-  <h1>Hi, I'm [Your Name] — Data Analyst</h1>
+  <style>
+    :root {
+      --nav-bg: #eceee6;
+      --nav-text: #1c2026;
+      --nav-muted: #5f666f;
+      --bg-top: #373c44;
+      --bg-mid: #1a1f26;
+      --bg-deep: #0b0e12;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --headline: #eaecdf;
+      --text: #f3f5f8;
+      --text-muted: #aeb6c2;
+      --accent: #38bdf8;
+      --accent-hover: #5cc9fa;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --available: #4ade80;
+    }
 
-  <p>
-    <strong>SQL · Excel · Power BI · Tableau · Python</strong><br />
-    Turning messy operational data into clear business decisions.
-  </p>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <p>
-    <a href="#about-me">About</a> ·
-    <a href="#resume-and-certificates">Resume & PDFs</a> ·
-    <a href="#core-tools-and-skills">Skills</a> ·
-    <a href="#featured-projects">Projects</a> ·
-    <a href="#connect-with-me">Contact</a>
-  </p>
+    html {
+      scroll-behavior: smooth;
+    }
 
-</div>
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
----
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-## About Me
+    /* ===== Light Sticky Top Navbar ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--nav-bg);
+      color: var(--nav-text);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
 
-I help teams turn messy operational data into clear decisions using **[SQL, Excel, Power BI/Tableau, Python]**. With **[X years]** of experience in **[your industry, e.g., retail, finance, operations]**, I focus on **[dashboards / reporting automation / customer analytics]**.
+    .nav-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-- **Current focus:** Building automated KPI dashboards and actionable reporting workflows.
-- **Open to:** [e.g., Data Analyst / BI Analyst roles — Remote or Location].
-- **Languages:** [e.g., English, ...]
+    .nav-brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--nav-text);
+    }
 
----
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
 
-## Resume and Certificates
+    .nav-links a {
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--nav-muted);
+      transition: color 0.2s ease;
+    }
 
-| Document | Link | Format |
-| :--- | :--- | :--- |
-| **Curriculum Vitae / Resume** | [View or Download Resume](files/resume.pdf) | PDF |
-| **[Certification Name, e.g., Google Data Analytics]** | [View Certificate](files/certificate.pdf) | PDF |
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--nav-text);
+      font-weight: 600;
+    }
 
----
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--nav-text);
+    }
 
-## Core Tools and Skills
+    /* ===== Full-Screen Dark Gradient Hero ===== */
+    .hero {
+      min-height: 100vh;
+      padding: 110px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(110, 118, 128, 0.28), transparent 65%),
+        linear-gradient(180deg, var(--bg-top) 0%, #242930 34%, var(--bg-mid) 68%, var(--bg-deep) 100%);
+    }
 
-| Area | Tools & Techniques |
-| :--- | :--- |
-| **Querying & Data Prep** | SQL (PostgreSQL, MySQL, BigQuery), Excel (Pivot Tables, Power Query, XLOOKUP) |
-| **Data Visualization** | Power BI (DAX, Data Modeling), Tableau, Looker Studio |
-| **Programming & Stats** | Python (pandas, matplotlib, seaborn), exploratory analysis, A/B testing |
-| **Reporting & Delivery** | KPI design, stakeholder storytelling, automated monthly packs |
-
----
-
-## Featured Projects
-
-### 1. [Project Title — e.g., Customer Churn Analysis]
-**Tools:** SQL, Power BI, Excel | **Code:** [View Repository](https://github.com/your-username/repo-name) | **Report:** [Download Full PDF Report](files/churn-case-study.pdf)
-
-- **Problem:** Briefly explain the business question you were solving (1 sentence).
-- **Approach:** Describe the data cleaning, SQL queries, modeling, or dashboard design you built.
-- **Outcome:** Concrete result or insight (e.g., *Identified 3 customer segments driving 60% of churn*).
-
-**Dashboard Screenshots (side-by-side):**
-
-| Overview Page | KPI Breakdown |
-| :---: | :---: |
-| <img src="images/churn-dashboard.png" alt="Churn dashboard overview" width="420" /> | <img src="images/churn-kpi-view.png" alt="Churn KPI breakdown" width="420" /> |
-
-<details>
-<summary><strong>Click to expand key metrics & SQL notes</strong></summary>
-
-- **Dataset:** Public / synthetic dataset (~[XX,XXX] rows across [X] tables).
-- **Key finding 1:** [Add one bullet insight here.]
-- **Key finding 2:** [Add one bullet insight here.]
-- **Recommendation:** [Add one business action here.]
-
-</details>
-
----
-
-### 2. [Project Title — e.g., Automated Monthly Sales Dashboard]
-**Tools:** Excel, Power Query | **Code:** [View Repository](https://github.com/your-username/repo-name) | **Export:** [View Dashboard PDF](files/sales-report.pdf)
-
-- **Problem:** Briefly explain the business question or manual reporting bottleneck.
-- **Approach:** Explain the Power Query transformation, Pivot Tables, or dashboard layout.
-- **Outcome:** Time saved, accuracy improvement, or revenue takeaway.
-
-![Automated Monthly Sales Dashboard](images/sales-dashboard.png)
-
----
-
-### 3. [Project Title — e.g., SQL Case Study with Clickable PDF Cover]
-**Tools:** SQL (PostgreSQL), PDF Presentation | **Code:** [View Repository](https://github.com/your-username/repo-name)
-
-- **Problem:** Briefly state the business question.
-- **Approach:** Summarize your SQL methodology and final stakeholder presentation.
-- **Outcome:** Summarize the top recommendation.
-
-*Click the preview image below to open the full PDF slide deck:*
-
-[![Preview of SQL Case Study Report](images/sql-report-cover.png)](files/sql-case-study.pdf)
-
----
-
-## Connect With Me
-
-- **LinkedIn:** [linkedin.com/in/your-profile](https://linkedin.com/in/your-profile)
-- **GitHub:** [github.com/your-username](https://github.com/your-username)
-- **Email:** you@example.com
+    .status-pill {
+      display: inline-flex;
+      align-items:
