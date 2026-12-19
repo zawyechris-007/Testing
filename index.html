@@ -34,7 +34,7 @@
       --available: #4ade80;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -1164,6 +1164,10 @@
       font-size: 0.94rem;
     }
 
+    .lightbox-inner {
+      text-align: center;
+    }
+
     .lightbox-img {
       max-width: 92vw;
       max-height: 80vh;
@@ -1300,7 +1304,7 @@
     <div class="container">
       <div class="about-grid">
         <div class="about-copy">
-          <!-- EDIT: Top credential badge (e.g., BSc Economics, Google Data Analytics, 4+ Years Experience) -->
+          <!-- EDIT: Top credential badge -->
           <span class="section-pill-badge">Data Analytics &amp; Business Intelligence</span>
 
           <h2 class="section-title">
@@ -1364,7 +1368,7 @@
         <button class="filter-btn" data-filter="python">Python</button>
       </div>
 
-      <!-- Projects Grid (first 4 shown initially; extra cards reveal with Show More) -->
+      <!-- Projects Grid -->
       <div class="projects-grid" id="projectsGrid">
 
         <!-- EDIT: Project 1 -->
@@ -1765,7 +1769,6 @@
   <!-- ===== SCROLLING MARQUEE STRIP ===== -->
   <section class="marquee-section" aria-label="Analytics tools and industries">
     <div class="marquee-intro">
-      <!-- EDIT: Change to "Brands & Industries I've supported." or keep as your analytics stack -->
       <h3>Tools &amp; Platforms I work with.</h3>
       <p>From raw SQL databases to executive-ready BI dashboards.</p>
     </div>
@@ -2058,7 +2061,7 @@
   <!-- Gallery Lightbox Modal -->
   <div class="modal-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image preview">
     <button class="modal-close" type="button" onclick="closeModal('lightbox')" aria-label="Close image preview">&times;</button>
-    <div style="text-align: center;">
+    <div class="lightbox-inner">
       <img id="lightboxImg" class="lightbox-img" src="" alt="Expanded view" />
       <p id="lightboxCaption" class="lightbox-caption"></p>
     </div>
@@ -2073,16 +2076,21 @@
       link.addEventListener("click", () => navLinks.classList.remove("open"));
     });
 
-    // Active nav link highlight on scroll
+    // Active nav link highlight on scroll (with bottom-of-page fallback for Contact)
     const sectionIds = ["about", "projects", "experience", "gallery", "contact"];
     const navAnchors = Array.from(navLinks.querySelectorAll("a"));
     function updateActiveNav() {
       const scrollPos = window.scrollY + 140;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
       let current = "";
-      sectionIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPos) current = id;
-      });
+      if (atBottom) {
+        current = "contact";
+      } else {
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) current = id;
+        });
+      }
       navAnchors.forEach((a) => {
         a.classList.toggle("active", a.getAttribute("href") === `#${current}`);
       });
@@ -2109,7 +2117,7 @@
       let extraCount = 0;
 
       cards.forEach((card) => {
-        const cats = (card.dataset.category || "").split(/\s+/);
+        const cats = (card.dataset.category || "").trim().split(/\s+/);
         const matches = cfg.activeFilter === "all" || cats.includes(cfg.activeFilter);
         const isExtra = card.dataset.extra === "true";
         if (matches && isExtra) extraCount++;
@@ -2199,7 +2207,14 @@
       if (!img || img.style.display === "none" || !img.naturalWidth) return;
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = card.querySelector("h3").textContent;
+
+      const title = card.querySelector("h3")?.textContent.trim() || "";
+      const sub = card.querySelector(".gallery-sub")?.textContent.trim() || "";
+      const metaSpans = card.querySelectorAll(".gallery-meta span");
+      const year = metaSpans.length > 1 ? metaSpans[1].textContent.trim() : "";
+      const details = [sub, year].filter(Boolean).join(" ");
+      lightboxCaption.textContent = details ? `${title} (${details})` : title;
+
       lightbox.classList.add("open");
     }
 
@@ -2210,7 +2225,9 @@
 
     document.querySelectorAll(".modal-overlay").forEach((overlay) => {
       overlay.addEventListener("click", (e) => {
-        if (e.target === overlay) overlay.classList.remove("open");
+        if (e.target === overlay || e.target.classList.contains("lightbox-inner")) {
+          overlay.classList.remove("open");
+        }
       });
     });
 
